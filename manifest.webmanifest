@@ -4,7 +4,7 @@
     "music",
     "entertainment"
   ],
-  "description": "Instrumento de acordes do campo harmônico maior: 7 teclas de graus, joystick vermelho de variações, timbres worship, ritmos de bateria, metrônomo e gravação.",
+  "description": "beepomusic — instrumento de acordes com 7 teclas de graus, joystick vermelho de variações, conjuntos R&B e neo-soul, biblioteca de timbres, ritmos de bateria, metrônomo e gravação.",
   "dir": "ltr",
   "display": "standalone",
   "display_override": [
@@ -51,10 +51,10 @@
   ],
   "id": "./index.html",
   "lang": "pt-BR",
-  "name": "Instrumento de Acordes",
+  "name": "beepomusic",
   "orientation": "any",
   "scope": "./",
-  "short_name": "Acordes",
+  "short_name": "beepomusic",
   "start_url": "./index.html",
   "theme_color": "#14663a"
 }
