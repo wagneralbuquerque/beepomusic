@@ -222,7 +222,7 @@
          aparelho) vive em modais sobre esta tela. */
       .page-tocar {
         flex: 1; min-height: 0;
-        display: flex; flex-direction: column; justify-content: flex-start;
+        display: flex; flex-direction: column; justify-content: space-between;
         gap: clamp(12px, 1.9dvh, 18px);
         padding: 0;
       }
@@ -240,7 +240,7 @@
       }
       .access-btn {
         position: relative; min-width: 0;
-        min-height: clamp(54px, 7dvh, 64px);
+        min-height: clamp(58px, 7.5dvh, 68px);
         display: flex; flex-direction: column; align-items: center; justify-content: center;
         gap: 1px; padding: 5px 8px 6px; border-radius: 18px;
         white-space: normal;
@@ -527,21 +527,44 @@
          LCD verde ocupando o resto da linha, mesma altura. */
       .top-deck {
         display: grid; grid-template-columns: auto minmax(0, 1fr);
-        gap: clamp(12px, 2.4vw, 18px); align-items: stretch;
-        flex: 1.35 1 auto; min-height: 0;
+        gap: clamp(10px, 2.2vw, 16px); align-items: stretch;
+        flex: 1.05 1 auto; min-height: 0; max-height: 34dvh;
       }
-      .joy-block { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+      /* Módulo do joystick: painel recuado da mesma altura do
+         LCD, pra área em volta da bola ser superfície do
+         aparelho (não vazio da carcaça). */
+      .joy-block {
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        padding: 12px 14px; border-radius: 22px;
+        background: var(--well);
+        box-shadow:
+          inset 0 4px 14px rgba(0,0,0,.42),
+          inset 0 -1px 0 rgba(255,255,255,.16);
+      }
       .joystick {
         position: relative; flex-shrink: 0;
-        width: min(250px, 43vw, 27dvh); height: min(250px, 43vw, 27dvh);
+        width: min(252px, 43vw, 28dvh); height: min(252px, 43vw, 28dvh);
         touch-action: none; user-select: none; -webkit-user-select: none;
         border-radius: 50%;
       }
-      /* Poço recuado (inset 24%): o rótulo mais longo, "quartal",
-         precisa de respiro visível até a borda preta do círculo
-         no celular e no desktop, sem encostar nem sobrepor. */
+      /* Placa circular do joystick: um fio maior que a caixa
+         do joystick (inset -3%, quase encostando nas laterais
+         do módulo), pra sobrar um anel largo e limpo entre a
+         borda da placa e o poço — é nesse anel que os rótulos
+         vivem, sem cruzar nenhuma borda. */
+      .joystick::before {
+        content: ""; position: absolute; inset: -3%; border-radius: 50%;
+        background: radial-gradient(circle at 50% 38%, rgba(255,255,255,.16), rgba(0,0,0,.14) 72%);
+        box-shadow:
+          inset 0 2px 7px rgba(0,0,0,.38),
+          inset 0 -1px 0 rgba(255,255,255,.2),
+          0 1px 0 rgba(255,255,255,.14);
+      }
+      /* Poço (inset 23.5%): bola e poço seguem grandes, e o
+         anel da placa em volta ganha largura pros rótulos
+         caberem inteiros sobre área limpa. */
       .joy-well {
-        position: absolute; inset: 24%; border-radius: 50%;
+        position: absolute; inset: 23.5%; border-radius: 50%;
         background: radial-gradient(circle at 50% 42%, #3d3d3d, #1b1b1b 58%, #0a0a0a 100%);
         box-shadow:
           inset 0 10px 22px rgba(0,0,0,.85),
@@ -556,26 +579,32 @@
         mask-image: radial-gradient(circle, transparent 60%, #000 61%, #000 67%, transparent 68%);
         opacity: .55;
       }
+      /* Rótulos serigrafados no anel da placa: todos centrados
+         no mesmo raio (39.75% do centro, meio do anel entre o
+         poço e a borda da placa), cada um na sua direção, com
+         o mesmo respiro pros dois lados — nenhum cruza a
+         borda da placa nem encosta no poço. */
       .joy-label {
         position: absolute; transform: translate(-50%, -50%);
-        font-family: "IBM Plex Mono", ui-monospace, monospace;
-        font-size: 10.5px; font-weight: 700; color: var(--ink-dim);
-        text-shadow: 0 1px 0 rgba(0,0,0,.25);
+        font-family: "Archivo", system-ui, sans-serif;
+        font-size: 11px; font-weight: 700; line-height: 1; letter-spacing: -.01em;
+        color: var(--ink); opacity: .74;
+        text-shadow: 0 1px 0 rgba(255,255,255,.16), 0 1px 3px rgba(0,0,0,.22);
         white-space: nowrap; pointer-events: none;
-        transition: color .08s ease;
+        transition: color .08s ease, opacity .08s ease;
       }
-      .joy-label.active { color: var(--led); }
-      .pos-n  { left: 50%; top: 4.5%; }
-      .pos-ne { left: 98%; top: 12%; transform: translate(-100%, -50%); }
-      .pos-e  { left: 99%; top: 50%; transform: translate(-100%, -50%); }
-      .pos-se { left: 98%; top: 88%; transform: translate(-100%, -50%); }
-      .pos-s  { left: 50%; top: 95.5%; }
-      .pos-sw { left: 2%; top: 88%; transform: translate(0, -50%); }
-      .pos-w  { left: 0; top: 50%; transform: translate(0, -50%); }
-      .pos-nw { left: 2%; top: 12%; transform: translate(0, -50%); }
+      .joy-label.active { color: var(--led); opacity: 1; }
+      .pos-n  { left: 50%;    top: 10.25%; }
+      .pos-ne { left: 78.1%;  top: 21.9%; }
+      .pos-e  { left: 89.75%; top: 50%; }
+      .pos-se { left: 78.1%;  top: 78.1%; }
+      .pos-s  { left: 50%;    top: 89.75%; }
+      .pos-sw { left: 21.9%;  top: 78.1%; }
+      .pos-w  { left: 10.25%; top: 50%; }
+      .pos-nw { left: 21.9%;  top: 21.9%; }
       .knob {
         position: absolute; left: 50%; top: 50%;
-        width: 31%; height: 31%; margin: -15.5% 0 0 -15.5%;
+        width: 31.5%; height: 31.5%; margin: -15.75% 0 0 -15.75%;
         border-radius: 50%; pointer-events: none;
         /* Bola vermelha bem destacada em todas as cores de hardware */
         background: radial-gradient(circle at 32% 26%, #ffb09d 0%, #f0442a 34%, #c01608 66%, #660a03 100%);
@@ -624,7 +653,7 @@
       .lcd {
         position: relative; overflow: hidden;
         border-radius: 14px; padding: 14px 20px 12px; min-height: 0;
-        flex: 1; display: flex; flex-direction: column; justify-content: center;
+        flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; gap: 2px;
         background: linear-gradient(175deg, #0d2a16, #06170c 70%);
         box-shadow: inset 0 4px 16px rgba(0,0,0,.85), inset 0 0 42px rgba(34,197,94,.14);
         color: #8dffab;
@@ -647,33 +676,37 @@
       }
       .chord-name {
         font-family: "IBM Plex Mono", ui-monospace, monospace;
-        font-size: clamp(40px, 6.4dvh, 58px); font-weight: 700; line-height: 1.05;
+        font-size: clamp(42px, 7dvh, 62px); font-weight: 700; line-height: 1.05;
         text-shadow: 0 0 16px rgba(74, 222, 128, .55);
         white-space: nowrap; overflow: hidden; max-width: 100%;
       }
       .chord-notes {
         font-family: "IBM Plex Mono", ui-monospace, monospace;
-        font-size: 16.5px; color: rgba(141, 255, 171, .85);
+        font-size: 17.5px; color: rgba(141, 255, 171, .85);
         white-space: nowrap; overflow: hidden; max-width: 100%;
       }
+      /* Grade fixa de 3 colunas: Voicing, Travar/Travado e
+         Parar têm largura garantida em qualquer estado — o
+         texto nunca passa por cima do vizinho. */
       .display-foot {
-        display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 0 3px;
-        flex-wrap: wrap;
+        display: grid; align-items: center; gap: 8px; margin-top: 10px; padding: 0 2px;
+        grid-template-columns: minmax(0, 1.08fr) minmax(0, 1.12fr) minmax(0, .8fr);
       }
       .display-foot .variation-chip { color: #8dffab; }
       .display-foot .audio-state { color: rgba(141, 255, 171, .6); }
       .display-foot .audio-state.ready { color: #8dffab; }
       .variation-chip {
         border: 1.5px solid rgba(141, 255, 171, .55); border-radius: 999px;
-        padding: 6px 14px;
+        min-width: 0; overflow: hidden; text-overflow: ellipsis; text-align: center;
+        padding: 7px 4px;
         font-family: "IBM Plex Mono", ui-monospace, monospace;
         font-size: 13px; font-weight: 700; white-space: nowrap;
         text-shadow: 0 0 10px rgba(74, 222, 128, .5);
       }
       .audio-state { font-size: 12.5px; color: rgba(141, 255, 171, .6); }
       .audio-state.ready { color: #8dffab; }
-      .stop-btn { margin-left: auto; }
-      .display-foot .phys-btn { min-height: 40px; padding: 8px 15px; font-size: 13.5px; border-radius: 12px; }
+      .stop-btn { margin-left: 0; }
+      .display-foot .phys-btn { min-width: 0; overflow: hidden; text-overflow: ellipsis; min-height: 42px; padding: 8px 4px; font-size: 13.5px; border-radius: 12px; }
 
       /* ===== Teclas de acordes: grade 4 + 3 compacta =====
          Blocos quase quadrados, juntinhos, dentro de um rebaixo
@@ -686,8 +719,8 @@
         grid-template-rows: repeat(2, minmax(0, 1fr));
         gap: 10px;
         width: 100%;
-        aspect-ratio: 1.96 / 1;
-        flex: 0 0 auto; min-height: 0;
+        aspect-ratio: 1.88 / 1;
+        flex: .85 1 auto; min-height: 0; max-height: 40dvh;
         padding: 11px; border-radius: 26px;
         background: var(--well);
         box-shadow:
@@ -708,7 +741,7 @@
         display: flex; align-items: center; gap: 10px;
       }
       .bend-pill {
-        flex: 0 0 auto; min-width: 68px; height: clamp(44px, 6dvh, 52px);
+        flex: 0 0 auto; min-width: 68px; height: clamp(48px, 6.4dvh, 56px);
         display: flex; flex-direction: row; align-items: center; justify-content: center;
         gap: 6px; padding: 0 11px; border: 0; border-radius: 13px;
         background: linear-gradient(175deg, #0d2a16, #06170c 75%);
@@ -731,7 +764,7 @@
         color: #8dffab; text-shadow: 0 0 9px rgba(74, 222, 128, .65);
       }
       .bend-track {
-        position: relative; flex: 1; min-width: 0; height: clamp(44px, 6dvh, 52px);
+        position: relative; flex: 1; min-width: 0; height: clamp(48px, 6.4dvh, 56px);
         border-radius: 16px;
         background: radial-gradient(ellipse 62% 135% at 50% 50%, #383838, #1b1b1b 58%, #0a0a0a 100%);
         box-shadow:
@@ -1222,8 +1255,6 @@
           display: flex; flex-direction: column; align-items: center; gap: 2px;
         }
         .joy-label .kbd-badge { margin-left: 0; font-size: 9px; padding: 2px 5px; }
-        .pos-n { top: 6.5%; }
-        .pos-s { top: 93.5%; }
         .ctl-label .kbd-badge { margin-left: 6px; }
         .phys-btn .kbd-badge { margin-left: 7px; }
         .access-btn .kbd-badge { position: absolute; top: -8px; right: -6px; z-index: 2; margin-left: 0; }
@@ -1255,38 +1286,39 @@
         .picker-label { display: none; }
         .swatch { width: 22px; height: 22px; }
         .page-tocar { gap: clamp(11px, 1.8dvh, 16px); }
-        .top-deck { grid-template-columns: auto minmax(0, 1fr); gap: 10px; }
-        .joystick { width: min(178px, 43.5vw, 24.5dvh); height: min(178px, 43.5vw, 24.5dvh); }
-        .joy-label { font-size: 8.5px; letter-spacing: -.02em; }
-        .display-unit { padding: 9px; border-radius: 19px; min-width: 0; }
+        .top-deck { grid-template-columns: auto minmax(0, 1fr); gap: 7px; max-height: 33dvh; }
+        .joy-block { padding: 8px 5px; border-radius: 19px; }
+        .joystick { width: min(166px, 38.5vw, 26dvh); height: min(166px, 38.5vw, 26dvh); }
+        .joy-label { font-size: clamp(9px, 2.45vw, 10px); }
+        .display-unit { padding: 7px; border-radius: 19px; min-width: 0; }
         /* LCD empilhado: rótulo, nome e notas cada um na sua
            linha, com a largura inteira da telinha. Antes as
            notas disputavam a linha com o nome e quebravam na
            vertical quando o acorde era longo. */
         .lcd {
-          padding: 9px 12px 8px; min-height: 0; border-radius: 11px;
-          display: flex; flex-direction: column; justify-content: center; gap: 1px;
+          padding: 10px 10px 9px; min-height: 0; border-radius: 11px;
+          display: flex; flex-direction: column; justify-content: space-evenly; gap: 2px;
         }
-        .display-label { font-size: 9px; letter-spacing: .02em; }
-        .chord-name { font-size: clamp(32px, 9.6vw, 44px); }
-        .chord-notes { font-size: 12.5px; }
-        .display-foot { gap: 5px; margin-top: 9px; padding: 0 1px; flex-wrap: nowrap; }
+        .display-label { font-size: 9.5px; letter-spacing: .02em; }
+        .chord-name { font-size: clamp(34px, 10.2vw, 47px); }
+        .chord-notes { font-size: clamp(11.5px, 3.3vw, 13.5px); }
+        .display-foot { gap: 6px; margin-top: 7px; padding: 0; }
         .variation-chip {
-          flex: 1.35 1 0; min-width: 0; text-align: center;
+          min-width: 0; text-align: center;
           overflow: hidden; text-overflow: ellipsis;
-          padding: 5px 2px; font-size: 10px;
+          padding: 6px 1px; font-size: clamp(9.5px, 2.75vw, 10.5px);
         }
         .audio-state { display: none; }
-        .display-foot .phys-btn { flex: 0.95 1 0; min-width: 0; padding: 7px 4px; min-height: 38px; font-size: 12.5px; border-radius: 11px; }
+        .display-foot .phys-btn { min-width: 0; padding: 7px 2px; min-height: 40px; font-size: clamp(11px, 3.2vw, 13px); letter-spacing: -.01em; border-radius: 11px; }
         .stop-btn { margin-left: 0; }
-        .keys { gap: 8px; padding: 10px; border-radius: 24px; aspect-ratio: 1.94 / 1; }
+        .keys { gap: 8px; padding: 10px; border-radius: 24px; aspect-ratio: 1.82 / 1; max-height: min(35dvh, 58vw); }
         .key { border-radius: 16px; padding: 8px 2px; gap: 4px; }
         .key .degree { font-size: 11.5px; }
-        .key .key-chord { font-size: clamp(18px, 5.6vw, 23px); }
+        .key .key-chord { font-size: clamp(19px, 6vw, 25px); }
         .bend-block { gap: 8px; }
-        .bend-track { height: clamp(44px, 5.8dvh, 50px); }
+        .bend-track { height: clamp(52px, 7dvh, 60px); }
         .bend-thumb { width: 54px; height: 28px; }
-        .bend-pill { min-width: 62px; height: clamp(44px, 5.8dvh, 50px); padding: 0 9px; }
+        .bend-pill { min-width: 62px; height: clamp(52px, 7dvh, 60px); padding: 0 9px; }
         .bend-readout { font-size: 14px; }
         .harmony-option { padding: 10px 13px 9px; border-radius: 14px; }
         .harmony-option .harmony-name { font-size: 14.5px; }
@@ -1359,7 +1391,7 @@
         .model-label { white-space: nowrap; }
         .model-tag .model-suffix { display: none; }
         .access-bar { gap: 7px; grid-template-columns: 0.95fr 1.55fr 0.95fr 0.95fr 0.72fr; }
-        .access-btn { min-height: clamp(52px, 6.8dvh, 60px); padding: 5px 4px 6px; border-radius: 16px; }
+        .access-btn { min-height: clamp(60px, 8.2dvh, 72px); padding: 5px 4px 6px; border-radius: 16px; }
         .access-top { font-size: 9px; letter-spacing: .08em; gap: 4px; }
         .access-led { width: 7px; height: 7px; }
         .access-value { font-size: 13px; letter-spacing: -.01em; }
@@ -1390,7 +1422,7 @@
             "access access";
         }
         .top-deck { display: contents; }
-        .joy-block { grid-area: joy; align-self: center; }
+        .joy-block { grid-area: joy; align-self: center; padding: 8px 10px; border-radius: 18px; }
         .display-unit { grid-area: display; padding: 8px; border-radius: 16px; }
         .joystick { width: min(188px, 42dvh); height: min(188px, 42dvh); }
         .joy-label { font-size: 9.5px; }
@@ -1398,11 +1430,11 @@
         .display-label { display: none; }
         .chord-name { font-size: 31px; }
         .chord-notes { font-size: 13px; }
-        .display-foot { margin-top: 7px; gap: 8px; flex-wrap: nowrap; }
+        .display-foot { margin-top: 7px; gap: 7px; }
         .audio-state { display: none; }
         .display-foot .phys-btn { padding: 6px 11px; min-height: 34px; font-size: 12.5px; }
         .keys {
-          grid-area: keys; align-self: stretch;
+          grid-area: keys; align-self: stretch; max-height: none;
           width: 100%; aspect-ratio: auto; flex: none;
           gap: 7px; padding: 10px; border-radius: 20px;
         }
@@ -4475,7 +4507,9 @@
         if (knobRaf !== null) { cancelAnimationFrame(knobRaf); knobRaf = null; }
         pendingKnob = null;
         var v = variationsForSet(state.harmonySet)[state.variation];
-        var radius = joystickEl.clientWidth * 0.235;
+        /* Curso contido pra bola ficar dentro do poço, sem
+           invadir o anel dos rótulos */
+        var radius = joystickEl.clientWidth * 0.115;
         var diag = radius * 0.72;
         knobEl.style.transform = "translate(" +
           v.dx * (v.dy !== 0 ? diag : radius) + "px," +
@@ -4524,14 +4558,14 @@
         var dx = clientX - (rect.left + rect.width / 2);
         var dy = clientY - (rect.top + rect.height / 2);
         var dist = Math.sqrt(dx * dx + dy * dy);
-        var max = rect.width * 0.235;
+        var max = rect.width * 0.115;
         var knobX = dx, knobY = dy;
         if (dist > max) {
           knobX = (dx / dist) * max;
           knobY = (dy / dist) * max;
         }
         moveKnob(knobX, knobY);
-        if (dist < rect.width * 0.13) {
+        if (dist < rect.width * 0.085) {
           setVariation("center");
           return;
         }
