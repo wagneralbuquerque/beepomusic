@@ -143,7 +143,7 @@
         display: flex; flex-direction: column;
         background: linear-gradient(165deg, var(--shell-1), var(--shell-2) 72%);
         border-radius: 38px;
-        padding: 16px 20px 16px;
+        padding: 16px 20px 22px;
         box-shadow:
           inset 0 2px 0 rgba(255,255,255,.35),
           inset 0 -3px 0 rgba(0,0,0,.28),
@@ -169,7 +169,7 @@
 
       .faceplate-top {
         display: flex; align-items: center; justify-content: space-between; gap: 14px;
-        padding: 2px 16px 12px;
+        padding: 2px 16px 10px;
       }
       .model-label {
         display: flex; align-items: center; gap: 11px;
@@ -223,7 +223,7 @@
       .page-tocar {
         flex: 1; min-height: 0;
         display: flex; flex-direction: column; justify-content: flex-start;
-        gap: clamp(10px, 1.7dvh, 16px);
+        gap: clamp(12px, 1.9dvh, 18px);
         padding: 0;
       }
       .sr-only {
@@ -240,13 +240,13 @@
       }
       .access-btn {
         position: relative; min-width: 0;
-        min-height: clamp(62px, 8.8dvh, 80px);
+        min-height: clamp(54px, 7dvh, 64px);
         display: flex; flex-direction: column; align-items: center; justify-content: center;
-        gap: 1px; padding: 6px 8px 7px; border-radius: 999px;
+        gap: 1px; padding: 5px 8px 6px; border-radius: 18px;
         white-space: normal;
         box-shadow:
-          0 4px 0 rgba(0,0,0,.45), 0 8px 14px rgba(0,0,0,.35),
-          inset 0 2px 0 rgba(255,255,255,.45), inset 0 -6px 10px rgba(0,0,0,.12);
+          0 3px 0 rgba(0,0,0,.42), 0 6px 11px rgba(0,0,0,.3),
+          inset 0 2px 0 rgba(255,255,255,.4), inset 0 -5px 8px rgba(0,0,0,.1);
       }
       .phys-btn.access-btn:active {
         transform: translateY(3px);
@@ -254,10 +254,10 @@
           0 1px 0 rgba(0,0,0,.45), 0 3px 7px rgba(0,0,0,.35),
           inset 0 2px 0 rgba(255,255,255,.35), inset 0 -4px 8px rgba(0,0,0,.12);
       }
-      .access-btn:nth-child(1) { background: linear-gradient(180deg, #ff7ba9, #f43f7f); color: #40091f; }
-      .access-btn:nth-child(2) { background: linear-gradient(180deg, #ffe066, #ffc61a); color: #3a2a02; }
-      .access-btn:nth-child(3) { background: linear-gradient(180deg, #4ade80, #1db954); color: #052e16; }
-      .access-btn:nth-child(4) { background: linear-gradient(180deg, #ff7a59, #f0442a); color: #3d0d04; }
+      .access-btn:nth-child(1) { background: linear-gradient(180deg, #f08bb0, #df5c8c); color: #3d0a1e; }
+      .access-btn:nth-child(2) { background: linear-gradient(180deg, #f2d67c, #e2b83f); color: #3a2a02; }
+      .access-btn:nth-child(3) { background: linear-gradient(180deg, #6fce93, #37a864); color: #052e16; }
+      .access-btn:nth-child(4) { background: linear-gradient(180deg, #f09372, #dc6246); color: #3d0d04; }
       .access-btn:nth-child(5) { background: linear-gradient(180deg, #3d3d3d, #1c1c1c); color: #f6efdb; }
       .access-top {
         display: inline-flex; align-items: center; gap: 6px;
@@ -267,7 +267,7 @@
       }
       .access-value {
         max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-        font-size: 16px; font-weight: 800; line-height: 1.15;
+        font-size: 15px; font-weight: 800; line-height: 1.15;
       }
       .access-led {
         width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
@@ -528,17 +528,20 @@
       .top-deck {
         display: grid; grid-template-columns: auto minmax(0, 1fr);
         gap: clamp(12px, 2.4vw, 18px); align-items: stretch;
-        flex: 1.15 1 auto; min-height: 0;
+        flex: 1.35 1 auto; min-height: 0;
       }
       .joy-block { display: flex; flex-direction: column; align-items: center; justify-content: center; }
       .joystick {
         position: relative; flex-shrink: 0;
-        width: min(256px, 44vw, 29dvh); height: min(256px, 44vw, 29dvh);
+        width: min(250px, 43vw, 27dvh); height: min(250px, 43vw, 27dvh);
         touch-action: none; user-select: none; -webkit-user-select: none;
         border-radius: 50%;
       }
+      /* Poço recuado (inset 24%): o rótulo mais longo, "quartal",
+         precisa de respiro visível até a borda preta do círculo
+         no celular e no desktop, sem encostar nem sobrepor. */
       .joy-well {
-        position: absolute; inset: 16.5%; border-radius: 50%;
+        position: absolute; inset: 24%; border-radius: 50%;
         background: radial-gradient(circle at 50% 42%, #3d3d3d, #1b1b1b 58%, #0a0a0a 100%);
         box-shadow:
           inset 0 10px 22px rgba(0,0,0,.85),
@@ -547,32 +550,32 @@
           0 -2px 6px rgba(0,0,0,.35);
       }
       .joy-ticks {
-        position: absolute; inset: 12.5%; border-radius: 50%; pointer-events: none;
+        position: absolute; inset: 20.5%; border-radius: 50%; pointer-events: none;
         background: repeating-conic-gradient(from -1.5deg, var(--ink-dim) 0deg 3deg, transparent 3deg 45deg);
-        -webkit-mask-image: radial-gradient(circle, transparent 63%, #000 64%, #000 70%, transparent 71%);
-        mask-image: radial-gradient(circle, transparent 63%, #000 64%, #000 70%, transparent 71%);
+        -webkit-mask-image: radial-gradient(circle, transparent 60%, #000 61%, #000 67%, transparent 68%);
+        mask-image: radial-gradient(circle, transparent 60%, #000 61%, #000 67%, transparent 68%);
         opacity: .55;
       }
       .joy-label {
         position: absolute; transform: translate(-50%, -50%);
         font-family: "IBM Plex Mono", ui-monospace, monospace;
-        font-size: 12px; font-weight: 700; color: var(--ink-dim);
+        font-size: 10.5px; font-weight: 700; color: var(--ink-dim);
         text-shadow: 0 1px 0 rgba(0,0,0,.25);
         white-space: nowrap; pointer-events: none;
         transition: color .08s ease;
       }
       .joy-label.active { color: var(--led); }
-      .pos-n  { left: 50%; top: 3.5%; }
-      .pos-ne { left: 86%; top: 14%; }
-      .pos-e  { left: 94%; top: 50%; }
-      .pos-se { left: 86%; top: 86%; }
-      .pos-s  { left: 50%; top: 96.5%; }
-      .pos-sw { left: 14%; top: 86%; }
-      .pos-w  { left: 6%; top: 50%; }
-      .pos-nw { left: 14%; top: 14%; }
+      .pos-n  { left: 50%; top: 4.5%; }
+      .pos-ne { left: 98%; top: 12%; transform: translate(-100%, -50%); }
+      .pos-e  { left: 99%; top: 50%; transform: translate(-100%, -50%); }
+      .pos-se { left: 98%; top: 88%; transform: translate(-100%, -50%); }
+      .pos-s  { left: 50%; top: 95.5%; }
+      .pos-sw { left: 2%; top: 88%; transform: translate(0, -50%); }
+      .pos-w  { left: 0; top: 50%; transform: translate(0, -50%); }
+      .pos-nw { left: 2%; top: 12%; transform: translate(0, -50%); }
       .knob {
         position: absolute; left: 50%; top: 50%;
-        width: 35%; height: 35%; margin: -17.5% 0 0 -17.5%;
+        width: 31%; height: 31%; margin: -15.5% 0 0 -15.5%;
         border-radius: 50%; pointer-events: none;
         /* Bola vermelha bem destacada em todas as cores de hardware */
         background: radial-gradient(circle at 32% 26%, #ffb09d 0%, #f0442a 34%, #c01608 66%, #660a03 100%);
@@ -611,7 +614,7 @@
       .display-unit {
         min-width: 0; display: flex; flex-direction: column;
         background: linear-gradient(180deg, #2e2e2e, #171717);
-        border-radius: 24px; padding: 14px;
+        border-radius: 22px; padding: 12px;
         box-shadow:
           inset 0 2px 0 rgba(255,255,255,.22),
           inset 0 -3px 0 rgba(0,0,0,.6),
@@ -644,7 +647,7 @@
       }
       .chord-name {
         font-family: "IBM Plex Mono", ui-monospace, monospace;
-        font-size: clamp(42px, 7.2dvh, 64px); font-weight: 700; line-height: 1.05;
+        font-size: clamp(40px, 6.4dvh, 58px); font-weight: 700; line-height: 1.05;
         text-shadow: 0 0 16px rgba(74, 222, 128, .55);
         white-space: nowrap; overflow: hidden; max-width: 100%;
       }
@@ -670,7 +673,7 @@
       .audio-state { font-size: 12.5px; color: rgba(141, 255, 171, .6); }
       .audio-state.ready { color: #8dffab; }
       .stop-btn { margin-left: auto; }
-      .display-foot .phys-btn { min-height: 44px; padding: 9px 16px; font-size: 14px; border-radius: 13px; }
+      .display-foot .phys-btn { min-height: 40px; padding: 8px 15px; font-size: 13.5px; border-radius: 12px; }
 
       /* ===== Teclas de acordes: grade 4 + 3 compacta =====
          Blocos quase quadrados, juntinhos, dentro de um rebaixo
@@ -683,9 +686,9 @@
         grid-template-rows: repeat(2, minmax(0, 1fr));
         gap: 10px;
         width: 100%;
-        aspect-ratio: 1.74 / 1;
-        flex: 0.55 1 auto; min-height: 0;
-        padding: 12px; border-radius: 27px;
+        aspect-ratio: 1.96 / 1;
+        flex: 0 0 auto; min-height: 0;
+        padding: 11px; border-radius: 26px;
         background: var(--well);
         box-shadow:
           inset 0 4px 14px rgba(0,0,0,.42),
@@ -705,9 +708,9 @@
         display: flex; align-items: center; gap: 10px;
       }
       .bend-pill {
-        flex: 0 0 auto; min-width: 76px; height: clamp(56px, 7.6dvh, 70px);
-        display: flex; flex-direction: row; align-items: baseline; justify-content: center;
-        gap: 6px; padding: 0 12px; border: 0; border-radius: 14px;
+        flex: 0 0 auto; min-width: 68px; height: clamp(44px, 6dvh, 52px);
+        display: flex; flex-direction: row; align-items: center; justify-content: center;
+        gap: 6px; padding: 0 11px; border: 0; border-radius: 13px;
         background: linear-gradient(175deg, #0d2a16, #06170c 75%);
         box-shadow: inset 0 3px 9px rgba(0,0,0,.85), inset 0 0 18px rgba(34,197,94,.14), 0 1px 0 rgba(255,255,255,.18);
         font-family: "IBM Plex Mono", ui-monospace, monospace;
@@ -716,7 +719,7 @@
       }
       .bend-pill:active { transform: translateY(1px); }
       .bend-readout {
-        font-size: 16px; font-weight: 700; line-height: 1.2;
+        font-size: 15px; font-weight: 700; line-height: 1.2;
         white-space: nowrap;
       }
       .bend-pill-range {
@@ -728,8 +731,8 @@
         color: #8dffab; text-shadow: 0 0 9px rgba(74, 222, 128, .65);
       }
       .bend-track {
-        position: relative; flex: 1; min-width: 0; height: clamp(56px, 7.6dvh, 70px);
-        border-radius: 999px;
+        position: relative; flex: 1; min-width: 0; height: clamp(44px, 6dvh, 52px);
+        border-radius: 16px;
         background: radial-gradient(ellipse 62% 135% at 50% 50%, #383838, #1b1b1b 58%, #0a0a0a 100%);
         box-shadow:
           inset 0 6px 14px rgba(0,0,0,.85),
@@ -755,16 +758,16 @@
       .bend-mark {
         position: absolute; top: 50%; transform: translateY(-50%);
         font-family: "IBM Plex Mono", ui-monospace, monospace;
-        font-size: 14px; font-weight: 700; line-height: 1;
+        font-size: 12px; font-weight: 700; line-height: 1;
         color: var(--ink-dim); pointer-events: none;
       }
       .bend-mark-down { left: 14px; }
       .bend-mark-up { right: 14px; }
       .bend-thumb {
         position: absolute; left: 50%; top: 50%;
-        width: 68px; height: 42px;
+        width: 58px; height: 30px;
         transform: translate(-50%, -50%);
-        border-radius: 999px; pointer-events: none;
+        border-radius: 10px; pointer-events: none;
         display: flex; align-items: center; justify-content: center;
         /* Peça frisada de slider: listras verticais sobre a cor
            dos botões físicos, linha do centro em vermelho
@@ -813,30 +816,30 @@
       .key {
         position: relative; min-height: 0; min-width: 0; overflow: hidden;
         background: linear-gradient(180deg, var(--key-1), var(--key-2));
-        border: 1px solid rgba(0,0,0,.3); border-radius: 19px;
+        border: 1px solid rgba(0,0,0,.3); border-radius: 18px;
         color: var(--key-ink);
-        display: flex; flex-direction: column; align-items: center; justify-content: space-between;
-        gap: 3px; padding: 13px 4px 15px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 5px; padding: 10px 3px;
         touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
         box-shadow:
-          0 6px 0 var(--key-edge), 0 12px 20px rgba(0,0,0,.4),
+          0 5px 0 var(--key-edge), 0 10px 16px rgba(0,0,0,.38),
           inset 0 2px 0 rgba(255,255,255,.55), inset 0 -8px 14px rgba(0,0,0,.08);
         transition: transform .05s ease;
       }
       .key .degree {
         font-family: "IBM Plex Mono", ui-monospace, monospace;
-        font-size: 13px; font-weight: 700; opacity: .58;
+        font-size: 12px; font-weight: 700; opacity: .52;
         white-space: nowrap;
       }
       /* Nome do acorde centralizado, sempre numa linha só:
          fonte encolhe via fitOneLine() conforme o comprimento. */
       .key .key-chord {
-        font-size: clamp(19px, 2.7vw, 28px); font-weight: 800; line-height: 1.2;
+        font-size: clamp(20px, 2.8vw, 29px); font-weight: 800; line-height: 1.15;
         text-align: center; white-space: nowrap; overflow: hidden;
         width: 100%; max-width: 100%;
       }
       .key .key-dot {
-        width: 9px; height: 9px; border-radius: 50%;
+        width: 7px; height: 7px; margin-top: 2px; border-radius: 50%;
         background: rgba(0,0,0,.28);
         box-shadow: inset 0 1px 2px rgba(0,0,0,.6), 0 1px 0 rgba(255,255,255,.35);
       }
@@ -1242,7 +1245,7 @@
       /* ===== Celular em retrato: tela de tocar inteira, sem scroll ===== */
       @media (max-width: 720px) {
         body { padding: 6px 5px calc(8px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
-        .device { border-radius: 30px; padding: 12px 11px 12px; }
+        .device { border-radius: 30px; padding: 12px 11px 20px; }
         .screw { width: 14px; height: 14px; }
         .screw.tl { top: 9px; left: 9px; } .screw.tr { top: 9px; right: 9px; }
         .screw.bl { bottom: 9px; left: 9px; } .screw.br { bottom: 9px; right: 9px; }
@@ -1251,12 +1254,10 @@
         .model-tag { font-size: 10px; letter-spacing: .13em; }
         .picker-label { display: none; }
         .swatch { width: 22px; height: 22px; }
-        .page-tocar { gap: clamp(9px, 1.5dvh, 13px); }
-        .top-deck { grid-template-columns: auto minmax(0, 1fr); gap: 9px; }
-        .joystick { width: min(164px, 41.5vw, 23dvh); height: min(164px, 41.5vw, 23dvh); }
-        .joy-label { font-size: 9.5px; }
-        .pos-w { left: 11.5%; }
-        .pos-e { left: 88.5%; }
+        .page-tocar { gap: clamp(11px, 1.8dvh, 16px); }
+        .top-deck { grid-template-columns: auto minmax(0, 1fr); gap: 10px; }
+        .joystick { width: min(178px, 43.5vw, 24.5dvh); height: min(178px, 43.5vw, 24.5dvh); }
+        .joy-label { font-size: 8.5px; letter-spacing: -.02em; }
         .display-unit { padding: 9px; border-radius: 19px; min-width: 0; }
         /* LCD empilhado: rótulo, nome e notas cada um na sua
            linha, com a largura inteira da telinha. Antes as
@@ -1267,7 +1268,7 @@
           display: flex; flex-direction: column; justify-content: center; gap: 1px;
         }
         .display-label { font-size: 9px; letter-spacing: .02em; }
-        .chord-name { font-size: clamp(31px, 9.2vw, 42px); }
+        .chord-name { font-size: clamp(32px, 9.6vw, 44px); }
         .chord-notes { font-size: 12.5px; }
         .display-foot { gap: 5px; margin-top: 9px; padding: 0 1px; flex-wrap: nowrap; }
         .variation-chip {
@@ -1276,17 +1277,17 @@
           padding: 5px 2px; font-size: 10px;
         }
         .audio-state { display: none; }
-        .display-foot .phys-btn { flex: 0.95 1 0; min-width: 0; padding: 8px 4px; min-height: 40px; font-size: 12.5px; border-radius: 11px; }
+        .display-foot .phys-btn { flex: 0.95 1 0; min-width: 0; padding: 7px 4px; min-height: 38px; font-size: 12.5px; border-radius: 11px; }
         .stop-btn { margin-left: 0; }
-        .keys { gap: 8px; padding: 10px; border-radius: 24px; }
-        .key { border-radius: 16px; padding: 11px 2px 13px; gap: 2px; }
-        .key .degree { font-size: 12px; }
-        .key .key-chord { font-size: clamp(17px, 5.3vw, 22px); }
+        .keys { gap: 8px; padding: 10px; border-radius: 24px; aspect-ratio: 1.94 / 1; }
+        .key { border-radius: 16px; padding: 8px 2px; gap: 4px; }
+        .key .degree { font-size: 11.5px; }
+        .key .key-chord { font-size: clamp(18px, 5.6vw, 23px); }
         .bend-block { gap: 8px; }
-        .bend-track { height: clamp(54px, 7.4dvh, 66px); }
-        .bend-thumb { width: 60px; height: 40px; }
-        .bend-pill { min-width: 64px; height: clamp(54px, 7.4dvh, 66px); padding: 0 10px; }
-        .bend-readout { font-size: 14.5px; }
+        .bend-track { height: clamp(44px, 5.8dvh, 50px); }
+        .bend-thumb { width: 54px; height: 28px; }
+        .bend-pill { min-width: 62px; height: clamp(44px, 5.8dvh, 50px); padding: 0 9px; }
+        .bend-readout { font-size: 14px; }
         .harmony-option { padding: 10px 13px 9px; border-radius: 14px; }
         .harmony-option .harmony-name { font-size: 14.5px; }
         .harmony-option .harmony-preview { font-size: 11px; }
@@ -1358,7 +1359,7 @@
         .model-label { white-space: nowrap; }
         .model-tag .model-suffix { display: none; }
         .access-bar { gap: 7px; grid-template-columns: 0.95fr 1.55fr 0.95fr 0.95fr 0.72fr; }
-        .access-btn { min-height: clamp(60px, 8.6dvh, 76px); padding: 6px 4px 7px; }
+        .access-btn { min-height: clamp(52px, 6.8dvh, 60px); padding: 5px 4px 6px; border-radius: 16px; }
         .access-top { font-size: 9px; letter-spacing: .08em; gap: 4px; }
         .access-led { width: 7px; height: 7px; }
         .access-value { font-size: 13px; letter-spacing: -.01em; }
@@ -1410,14 +1411,14 @@
         .key .key-chord { font-size: 18px; }
         .bend-block { grid-area: bend; gap: 8px; }
         .bend-track { height: 44px; }
-        .bend-thumb { width: 54px; height: 32px; }
+        .bend-thumb { width: 52px; height: 27px; }
         .bend-pill { min-width: 60px; height: 44px; padding: 0 10px; }
         .control-block { padding: 14px; }
         .fx-grid { grid-template-columns: repeat(3, 1fr); }
         .sound-grid { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); }
         .pattern-grid { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); }
         .access-bar { grid-area: access; gap: 8px; }
-        .access-btn { min-height: 50px; padding: 5px 6px 6px; }
+        .access-btn { min-height: 48px; padding: 4px 6px 5px; }
         .access-value { font-size: 13px; }
         .modal-panel .hint { display: block; }
         .modal-panel { padding: 14px 18px 13px; border-radius: 24px; }
